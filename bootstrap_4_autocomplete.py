@@ -7,7 +7,7 @@ bootstrap_classes = ["active","alert","alert-danger","alert-dark","alert-dismiss
 
 class BootstrapCompletions(sublime_plugin.EventListener):
     """
-    Provide tag completions for Bootstrap elements and data-uk attributes
+    Provide Bootstrap class completions in HTML class attributes
     """
     def __init__(self):
 
@@ -40,12 +40,5 @@ class BootstrapCompletions(sublime_plugin.EventListener):
                 return self.class_completions
             else:
                 return []
-        elif view.match_selector(locations[0], "text.html meta.tag - text.html punctuation.definition.tag.begin"):
 
-            # Cursor is in a tag, but not inside an attribute, i.e. <div {here}>
-            # This one is easy, just return completions for the data-uk-* attributes
-            return self.data_completions
-
-        else:
-
-            return []
+        return []
